@@ -1,0 +1,19 @@
+[package]
+name = "pgen"
+version = "0.1.0"
+edition = "2024"
+# The Rust code and the C shim are MIT OR Apache-2.0; the vendored pgenlib (pgenlib/) is
+# LGPL-3.0-or-later, so the crate as built is under both.
+license = "(MIT OR Apache-2.0) AND LGPL-3.0-or-later"
+description = "Reader for PLINK 2 .pgen genotype files, through plink2's pgenlib"
+readme = "README.md"
+keywords = ["pgen", "plink", "genetics", "genotype", "bioinformatics"]
+categories = ["parser-implementations", "science"]
+links = "pgenlib"
+build = "build.rs"
+repository = "https://github.com/MRCIEU/genotype-readers"
+# not published on crates.io (yet)
+publish = false
+
+[build-dependencies]
+cc = "1"

@@ -1,0 +1,26 @@
+[package]
+name = "bgen"
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+description = "Reader and writer for BGEN genotype files (v1.2/v1.3, layout 2)"
+readme = "README.md"
+keywords = ["bgen", "genetics", "genotype", "bioinformatics"]
+categories = ["parser-implementations", "science"]
+repository = "https://github.com/MRCIEU/genotype-readers"
+# not published on crates.io (yet)
+publish = false
+
+[features]
+default = ["zlib", "zstd"]
+# zlib-compressed genotype blocks (libdeflate)
+zlib = ["dep:libdeflater"]
+# zstd-compressed genotype blocks
+zstd = ["dep:zstd"]
+# reading .bgi index files (SQLite, compiled in)
+bgi = ["dep:rusqlite"]
+
+[dependencies]
+libdeflater = { version = "1.26.1", optional = true }
+zstd = { version = "0.14.4", optional = true }
+rusqlite = { version = "0.43.0", features = ["bundled"], optional = true }
